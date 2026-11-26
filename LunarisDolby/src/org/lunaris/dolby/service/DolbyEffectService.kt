@@ -32,6 +32,7 @@ class DolbyEffectService : Service() {
     private val handler = Handler()
     private lateinit var repository: DolbyRepository
     private lateinit var deviceStateManager: DeviceStateManager
+    private lateinit var hdrController: HdrVideoProfileController
     private var previousActiveDevice: AudioDeviceInfo? = null
 
     private val audioDeviceCallback = object : AudioDeviceCallback() {
@@ -59,6 +60,9 @@ class DolbyEffectService : Service() {
             if (isActive) {
                 repository.applySavedState()
             }
+            if (::hdrController.isInitialized) {
+                hdrController.onPlaybackChanged(configs)
+            }
         }
     }
 
@@ -82,6 +86,8 @@ class DolbyEffectService : Service() {
 
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, handler)
         audioManager.registerAudioPlaybackCallback(playbackCallback, handler)
+        hdrController = HdrVideoProfileController(this, repository, handler)
+        hdrController.start()
         Log.d(TAG, "Dolby effect service created")
     }
 
@@ -163,6 +169,9 @@ class DolbyEffectService : Service() {
                 val key = deviceStateManager.deviceKey(device)
                 deviceStateManager.saveSnapshot(key, repository)
             }
+        }
+        if (::hdrController.isInitialized) {
+            hdrController.stop()
         }
         audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
         audioManager.unregisterAudioPlaybackCallback(playbackCallback)

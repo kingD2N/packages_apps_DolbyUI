@@ -31,8 +31,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.HdrOn
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.RecordVoiceOver
@@ -54,14 +56,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import org.lunaris.dolby.DolbyConstants
 import org.lunaris.dolby.R
 import org.lunaris.dolby.domain.models.DolbyUiState
 import org.lunaris.dolby.ui.components.DolbyPageHeading
@@ -331,6 +337,10 @@ private fun ModernAdvancedSettingsContent(
                 }
             }
 
+            item {
+                HdrAutoProfileCard()
+            }
+
             if (state.settings.currentProfile != 0) {
                 item {
                     ModernSettingsCard(
@@ -457,5 +467,31 @@ private fun ModernAdvancedSettingsContent(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HdrAutoProfileCard() {
+    val context = LocalContext.current
+    val prefs = remember {
+        context.getSharedPreferences("dolby_prefs", android.content.Context.MODE_PRIVATE)
+    }
+    var enabled by remember {
+        mutableStateOf(prefs.getBoolean(DolbyConstants.PREF_HDR_AUTO_PROFILE, true))
+    }
+    ModernSettingsCard(
+        title = stringResource(R.string.dolby_hdr_auto_card),
+        icon = Icons.Rounded.HdrOn
+    ) {
+        ModernSettingSwitch(
+            title = stringResource(R.string.dolby_hdr_auto_title),
+            subtitle = stringResource(R.string.dolby_hdr_auto_summary),
+            checked = enabled,
+            onCheckedChange = {
+                enabled = it
+                prefs.edit().putBoolean(DolbyConstants.PREF_HDR_AUTO_PROFILE, it).apply()
+            },
+            icon = Icons.Rounded.Movie
+        )
     }
 }

@@ -239,4 +239,11 @@
     <string name="import_export_subtitle">Back up, share, or restore custom EQ presets</string>
     <string name="import_export_empty_title">No custom presets yet</string>
     <string name="import_export_empty_desc">Save an EQ curve in the Equalizer or import a preset file to manage it here.</string>
+
+    <!-- HDR auto profile -->
+    <string name="dolby_hdr_auto_card">HDR video</string>
+    <string name="dolby_hdr_auto_title">Movie profile for HDR video</string>
+    <string name="dolby_hdr_auto_summary">Switch to the Movie/Video profile while HDR or Dolby Vision video is playing, then return to the previous profile</string>
+    <string name="dolby_hdr_auto_toast_on">Dolby: %1$s (HDR)</string>
+    <string name="dolby_hdr_auto_toast_off">Dolby: %1$s</string>
 </resources>

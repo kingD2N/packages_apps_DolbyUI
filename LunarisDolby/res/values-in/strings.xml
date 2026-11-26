@@ -204,4 +204,11 @@
     <string name="dolby_autoeq_search">Cari</string>
     <string name="dolby_autoeq_active">Profil aktif</string>
     <string name="dolby_autoeq_selected">Profil terpilih</string>
+
+    <!-- Profil otomatis HDR -->
+    <string name="dolby_hdr_auto_card">Video HDR</string>
+    <string name="dolby_hdr_auto_title">Profil Film untuk video HDR</string>
+    <string name="dolby_hdr_auto_summary">Pindah ke profil Film/Video saat video HDR atau Dolby Vision diputar, lalu kembali ke profil sebelumnya</string>
+    <string name="dolby_hdr_auto_toast_on">Dolby: %1$s (HDR)</string>
+    <string name="dolby_hdr_auto_toast_off">Dolby: %1$s</string>
 </resources>
