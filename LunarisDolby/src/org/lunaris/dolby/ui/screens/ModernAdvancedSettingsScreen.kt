@@ -17,10 +17,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import org.lunaris.dolby.DolbyConstants
 import org.lunaris.dolby.R
 import org.lunaris.dolby.domain.models.DolbyUiState
 import org.lunaris.dolby.ui.components.*
@@ -238,6 +240,10 @@ private fun ModernAdvancedSettingsContent(
                 }
             }
             
+            item {
+                HdrAutoProfileCard()
+            }
+
             if (state.settings.currentProfile != 0) {
                 item {
                     ModernSettingsCard(
@@ -337,5 +343,31 @@ private fun ModernAdvancedSettingsContent(
         item {
             Spacer(modifier = Modifier.height(70.dp))
         }
+    }
+}
+
+@Composable
+private fun HdrAutoProfileCard() {
+    val context = LocalContext.current
+    val prefs = remember {
+        context.getSharedPreferences("dolby_prefs", android.content.Context.MODE_PRIVATE)
+    }
+    var enabled by remember {
+        mutableStateOf(prefs.getBoolean(DolbyConstants.PREF_HDR_AUTO_PROFILE, true))
+    }
+    ModernSettingsCard(
+        title = stringResource(R.string.dolby_hdr_auto_card),
+        icon = Icons.Default.HdrOn
+    ) {
+        ModernSettingSwitch(
+            title = stringResource(R.string.dolby_hdr_auto_title),
+            subtitle = stringResource(R.string.dolby_hdr_auto_summary),
+            checked = enabled,
+            onCheckedChange = {
+                enabled = it
+                prefs.edit().putBoolean(DolbyConstants.PREF_HDR_AUTO_PROFILE, it).apply()
+            },
+            icon = Icons.Default.Movie
+        )
     }
 }

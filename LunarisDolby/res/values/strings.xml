@@ -201,4 +201,11 @@
     <string name="dolby_autoeq_search">Search</string>
     <string name="dolby_autoeq_active">Active profile</string>
     <string name="dolby_autoeq_selected">Selected profile</string>
+
+    <!-- HDR auto profile -->
+    <string name="dolby_hdr_auto_card">HDR video</string>
+    <string name="dolby_hdr_auto_title">Movie profile for HDR video</string>
+    <string name="dolby_hdr_auto_summary">Switch to the Movie/Video profile while HDR or Dolby Vision video is playing, then return to the previous profile</string>
+    <string name="dolby_hdr_auto_toast_on">Dolby: %1$s (HDR)</string>
+    <string name="dolby_hdr_auto_toast_off">Dolby: %1$s</string>
 </resources>
