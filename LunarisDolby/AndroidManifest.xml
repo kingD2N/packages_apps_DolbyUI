@@ -34,12 +34,13 @@
             </intent-filter>
         </receiver>
 
+        <!-- Tetap dibuka dari tile Quick Settings (tekan lama), tombol equalizer aplikasi musik,
+             dan menu Ingres Parts (komponen eksplisit). -->
         <activity
             android:name=".ui.DolbyActivity"
             android:label="@string/dolby_title"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>
             </intent-filter>
             <intent-filter>
@@ -47,15 +48,34 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.CATEGORY_CONTENT_MUSIC" />
             </intent-filter>
+        </activity>
+
+        <!-- Entri di Setelan > Suara dan ikon peluncur. Keduanya disembunyikan oleh Ingres Parts
+             (org.ingres.parts) bila terpasang, karena Dolby sudah ada di menu Ingres Parts. -->
+        <activity-alias
+            android:name=".ui.SettingsEntry"
+            android:label="@string/dolby_title"
+            android:exported="true"
+            android:targetActivity=".ui.DolbyActivity">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
             </intent-filter>
             <meta-data android:name="com.android.settings.category"
                        android:value="com.android.settings.category.ia.sound" />
             <meta-data android:name="com.android.settings.summary_uri"
                        android:value="content://org.lunaris.dolby.summary/dolby" />
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.LauncherEntry"
+            android:label="@string/dolby_title"
+            android:exported="true"
+            android:targetActivity=".ui.DolbyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"
