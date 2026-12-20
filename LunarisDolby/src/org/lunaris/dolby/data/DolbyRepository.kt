@@ -162,29 +162,6 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         }
     }
 
-    /**
-     * Untuk pemanggil yang sering (setiap konfigurasi pemutaran berubah, mis. tiap ganti lagu):
-     * hanya memastikan efek masih hidup dan status on/off sesuai setelan. Bila sudah benar tidak
-     * ada parameter yang ditulis ulang. Setiap parameter yang ditulis membuat layanan Dolby (DMS)
-     * menerapkan ulang setelannya dan mengatur ulang audio spasial; dulu applySavedState dipanggil
-     * 2-3 kali per next lagu (±13 updateSpatializerParams, log Lunaris 21/12/2026).
-     */
-    fun ensureSavedState() {
-        if (isReleased) return
-        val before = dolbyEffect
-        checkEffect()
-        // Efek dibuat ulang (kontrol hilang): checkEffect sudah memulihkan on/off dan profil.
-        if (dolbyEffect !== before) return
-        val enabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
-        val current = try {
-            dolbyEffect.dsOn
-        } catch (e: Exception) {
-            null
-        }
-        // Tidak terbaca (efek rusak setelah audioserver restart) atau berbeda: pulihkan penuh.
-        if (current != enabled) applySavedState()
-    }
-
     private fun checkIsOnSpeaker(): Boolean {
         return try {
             val device = audioManager.getDevicesForAttributes(ATTRIBUTES_MEDIA)[0]
