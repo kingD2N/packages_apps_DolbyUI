@@ -58,7 +58,10 @@ class DolbyEffectService : Service() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
             val isActive = configs?.any { it.isActive } == true
             if (isActive) {
-                repository.applySavedState()
+                // Bukan applySavedState: dipanggil setiap track dibuat/mulai/berhenti (2-3 kali
+                // per next lagu). Menulis ulang setelan di sini membuat DMS mengatur ulang audio
+                // spasial di awal setiap lagu.
+                repository.ensureSavedState()
             }
             if (::hdrController.isInitialized) {
                 hdrController.onPlaybackChanged(configs)
